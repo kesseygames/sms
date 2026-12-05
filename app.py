@@ -22,12 +22,12 @@ def create_app():
     app=Flask(__name__,template_folder='templates')
 
     load_dotenv(Path(__file__).with_name(".env"))
-    db_user = _required_env("db_user")
-    db_password = _required_env("db_password")
-    db_host = _required_env("db_host")
-    db_name = _required_env("db_name")
-    db_port = _required_env("db_port")
-    app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://{db_user}:{quote_plus(db_password)}@{db_host}:{db_port}/{db_name}"
+    DB_USER = _required_env("DB_USER")
+    DB_PASSWORD = _required_env("DB_PASSWORD")
+    DB_HOST = _required_env("DB_HOST")
+    DB_NAME = _required_env("DB_NAME")
+    DB_PORT = _required_env("DB_PORT")
+    app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://{DB_USER}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
     app.config['SQLALCHEMY_ENGINE_OPTIONS'] ={
         "connect_args": {
             "ssl": {

@@ -34,7 +34,7 @@ def create_app():
             }            
         }
     }
-    app.config['SECRET_KEY']='dir'
+    app.config['SECRET_KEY']='dirjsdhjdivohsdv'
 
     db.init_app(app)
 

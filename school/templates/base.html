@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block title %}
+    <title>Home</title>
+    {% endblock %}
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/style.css')}}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/bootstrap.css')}}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+  </head>
+  <body>
+ 
+  
+     
+    <nav class="navbar navbar-expand-lg sticky-top ">
+      <div class="container-fluid ">
+        <a class="navbar-brand text-white" href="#">NWENESO NO I</a>
+   
+        <button
+          class="navbar-toggler ms-auto"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#primaryNavbar"
+          aria-controls="primaryNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+     
+        <div class="collapse navbar-collapse" id="primaryNavbar">
+         
+          <ul class="navbar-nav  ">
+            <li class="nav-item">
+    <a href="{{url_for('administration')}}" class="nav-link text-white">Administration</a>
+  </li>
+ 
+  <li class="nav-item">
+    <a href="{{url_for('tee')}}" class="nav-link text-white">Teachers</a>
+  </li>
+  <li class="nav-item">
+    <a href="{{url_for('studentmanagement')}}" class="nav-link text-white">Student Management</a>
+  </li>
+  <li class="nav-item">
+    <a href="{{url_for('classSection')}}" class="nav-link text-white">Class &amp; Section</a>
+  </li>
+
+          </ul>
+        
+    
+      </div>
+      </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %} {% for category, message in messages %}
+    <div
+      class="alert alert-{{ 'success' if category == 'success' else 'info' }} alert-dismissible fade show"
+      role="alert"
+    >
+      {{ message }}
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+      ></button>
+    </div>
+    {% endfor %} {% endif %} {% endwith %}
+
+    <main>{% block content %} {% endblock %}</main>
+    <footer class="footer footer-dark mt-auto  py-3 fixed-bottom">
+      <div class="container">
+        <span class="text-muted">Place sticky footer content here.</span>
+      </div>
+    </footer>
+
+    <script src="{{url_for('static', filename='js/jQuery.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{url_for('static', filename='js/bootstrap.bundle.min.js')}}"></script>
+    <script src="{{url_for('static', filename='js/script.js')}}"></script>
+  </body>
+</html>

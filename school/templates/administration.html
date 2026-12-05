@@ -1,0 +1,123 @@
+{% extends 'home.html' %} {% block main %}
+
+<div class="container-fluid bg-light">
+  <div class="row mt-3">
+    <div class="col-md-4 mb-3 mr-3 mt-3 form-floating admin-row">
+      <div class="inside-row-2 row">
+        <div class="col-6 d-flex justify-content-center mb-3 mr-3 mt-3">
+          <div class="card text-center" style="width: 8rem">
+            <i class="bi bi-clipboard" style="font-size: 40px"></i>
+
+            <div class="card-body p-2">
+              <h5 class="card-title">{{ total_exams }}</h5>
+              <p class="card-text">Total Exams</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 d-flex justify-content-center mb-3 mr-3 mt-3">
+          <div class="card text-center" style="width: 8rem">
+            <i class="bi bi-people" style="font-size: 40px"></i>
+
+            <div class="card-body p-2">
+              <h5 class="card-title">{{ total_teachers }}</h5>
+              <p class="card-text">Total teachers</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 d-flex justify-content-center mb-3 mr-3 mt-3">
+          <div class="card text-center" style="width: 8rem">
+            <i class="bi bi-people" style="font-size: 40px"></i>
+
+            <div class="card-body p-2">
+              <h5 class="card-title">{{ total_students }}</h5>
+              <p class="card-text">Total students</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 d-flex justify-content-center mb-3 mr-3 mt-3">
+          <div class="card text-center" style="width: 8rem">
+            <i class="bi bi-cash-coin" style="font-size: 40px"></i>
+            <div class="card-body p-2">
+              <h5 class="card-title">{{ "%.2f"|format(total_income) }}</h5>
+              <p class="card-text">Total Income</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3 mr-3 mt-3 form-floating admin-row">
+      <div
+        class="inside-row-2 d-flex justify-content-center"
+        style="max-height: 250px"
+      >
+        <canvas
+          id="myChart"
+          data-male="{{ male_students }}"
+          data-female="{{ female_students }}"
+        ></canvas>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3 mr-3 mt-3 form-floating admin-row bg-info">
+      <div class="inside-row-2">
+        <h1>Academics</h1>
+        <p>Manage the school academics</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-12 student-table-scroll">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>SN</th>
+            <th>Admission Number</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Gender</th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ student.admission_no }}</td>
+            <td>{{ student.full_name }}</td>
+                        <td>{{ student.classroom.class_name if student.classroom else "Unassigned" }}</td>
+            <td>{{ student.gender }}</td>
+            <td class="action">
+              <button type="button" class="btn btn-primary md">Action</button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-warning edit md">
+                Edit
+              </button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-info cancel md">
+                Cancel
+              </button>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-danger delete"
+                id="{{student.id}}"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

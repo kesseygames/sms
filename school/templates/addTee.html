@@ -1,0 +1,112 @@
+{% extends 'home.html' %} {% block title %}
+<title>Form</title>
+{% endblock %} {% block active_form %} class="active" {% endblock %} {% block
+main %}
+
+<form action="/addTee" id="formTeacher" method="POST" class="form-group">
+  <h1 class="form_h1">Teacher Portal Form</h1>
+ 
+  <div class="intro">Personal information</div>
+  <div class="row">
+    <div class="col-md-6 mb-3 mr-3 mt-3 form-floating">
+      <input
+        type="text"
+        class="form-control"
+        id="name"
+        name="name"
+        placeholder=""
+        required
+      />
+      <label for="name" class="form-label">Name</label>
+    </div>
+
+    <!-- <div class="valid-feedback">
+      Looks good!
+    </div> -->
+
+    <div class="col-md-6 mb-3 form-floating">
+      <input
+        type="number"
+        class="form-control"
+        id="staff_id"
+        name="staff_id"
+        placeholder=""
+        required
+      />
+      <label for="staff_id" class="form-label">Staff ID</label>
+    </div>
+
+    <div class="col-md-6 mb-3 form-floating">
+      <input
+        type="number"
+        class="form-control"
+        id="phoneNumber"
+        name="phoneNumber"
+        required
+        placeholder=""
+      />
+      <label for="phoneNumber" class="form-label">Phone Number</label>
+    </div>
+
+    <div class="col-md-6 mb-3 form-floating">
+      <input
+        type="number"
+        class="form-control"
+        id="salary"
+        name="salary"
+        placeholder=""
+        required
+      />
+      <label for="address" class="form-label">Salary</label>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="sto" class="form-label">Subject</label>
+      <select class="form-select" id="sto" name="subject" required>
+        <option selected disabled value="">English</option>
+        <option value="English">English</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Science">Science</option>
+        <option value="TWI">TWI</option>
+        <option value="RME">RME</option>
+        <option value="History">History</option>
+        <option value="Creative Art">Creative Art</option>
+        <option value="Computing">Computing</option>
+      </select>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="qualification" class="form-label">Qualification</label>
+      <select
+        class="form-select"
+        id="qualification"
+        name="qualification"
+        required
+      >
+        <option selected>Master</option>
+        <option value="Degree">Degree</option>
+        <option value="Certificate">Certificate</option>
+      </select>
+    </div>
+   
+    <div class="col-md-6 mb-3">
+      <label for="class_id" class="form-label">Class</label>
+      <select
+        class="form-select"
+        id="class_id"
+        name="class_id"
+        required
+      >
+        <option >Select class</option>
+        {% for Class in allClassRoom %}
+        <option value="{{Class.class_id}}">{{Class.class_name}}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <button class="btn btn-primary submit" type="submit">Submit</button>
+    </div>
+  </div>
+</form>
+
+{% endblock %}

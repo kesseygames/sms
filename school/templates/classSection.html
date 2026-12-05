@@ -1,0 +1,87 @@
+{% extends 'home.html' %} {% block main %}
+<div class="row">
+  <div class="d-flex justify-content-between mt-2 mx-2">
+    <div>Class | Section</div>
+  
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-6" style="height: 60vh">
+    <div class="border overflow-auto m-3 mb-2 h-100">
+      <div class="d-flex justify-content-between mt-2 mx-2">
+        <h3>Class</h3>
+        <button class="btn btn-primary addSub" type="button">
+          Add Class
+        </button>
+      </div>
+      <div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>Full Canonical  Class Name</th>
+           
+
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for Class in allClassRoom %}
+
+            <tr>
+              <td>{{loop.index}}</td>
+              <td>{{Class.class_name}}</td>
+             
+             
+              <td>
+                <button
+                  class="btn btn-danger delete-Class"
+                  id="{{Class.class_id}}"
+                  type="submit"
+                >
+                  Delete
+                </button>
+              
+              </td>
+            </tr>
+            {% endfor %}
+
+            <tr class="Sub" id="subRow">
+              <td></td>
+              <td>
+                <input
+                  form="subForm"
+                  class="form-control"
+                  name="class_name"
+                  type="text"
+                />
+              </td>
+             
+             
+              <td>
+                <button class="btn cancel btn-warning" type="button">
+                  Cancel
+                </button>
+                <button
+                  form="subForm"
+                  class="btn btn-success save1"
+                  type="submit"
+                >
+                  Save
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <form id="subForm" action="/classSection" method="POST">
+          <input type="hidden" name="form_type" value="Class" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+{% endblock %}

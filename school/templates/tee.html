@@ -1,0 +1,72 @@
+{% extends 'home.html' %}
+
+
+{% block main %}
+
+
+
+
+
+
+  <div class="container-fluid">
+  <h1 class="text-center mt-4">Teacher</h1>
+  <div class="nav">
+    <a href="{{url_for('addTee')}}" class="btn btn-primary right"> Add Teacher</a>
+  </div>
+  <div class="row">
+    <table class="table col-8  " style="margin-bottom: 100px;">
+      <thead>
+        <tr>
+        <th>SN</th>
+
+        <th>
+          Name
+        </th>
+         
+
+          <th>
+            Class
+          </th>
+          <th>
+            Qualification
+          </th>
+
+          <th></th>
+          <th></th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+       
+
+        {% for teacher in teachers %}
+        <tr>
+          <td>
+            {{loop.index}}
+          </td>
+          <td>
+            {{teacher.full_name}}
+          </td>
+          <td>
+            {{teacher.classroom.class_name}}
+          </td>
+          <td>
+            {{teacher.qualification}}
+          </td>
+
+          <td class="action"><button type="button" class="btn btn-primary md">Action</button></td>
+          <td ><a href="/editTeacher/{{teacher.teacher_id}}"><button type="button" class="btn btn-warning edit md">Edit</button></a></td>
+          <td ><button type="button" class="btn btn-info cancel" >Cancel</button></td>
+          <td><button type="button" class="btn btn-danger delete-teacher" id="{{teacher.teacher_id}}">Delete</button></td>
+        </tr>
+        
+        {% endfor %}
+       
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock  %}
+
+ 

@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %} <title>SignUp</title> {% endblock %}
+
+{% block content%}
+    <!-- <H1>SignUp</H1>
+    <form action="{{url_for('signup')}}" method="POST" class="form-group">
+      <div class="form-floating">
+         <input type="text" id="user" placeholder="" class="form-control">
+           <label for="user">Username</label>
+      </div>
+     
+      <div class="form-floating">
+        <input type="password" id="password" placeholder="" class="form-control">
+           <label for="password">Password</label>
+      </div>
+      <div class="form-floating">
+        <input type="password" id="comfirmpassword" placeholder="" class="form-control">
+           <label for="comfirmpassword">Comfirm Password</label>
+      </div>
+        <button type="submit" class="btn btn-primary"> Submit</button>
+    </form> -->
+
+    <div class="row  justify-content-center mt-5">
+   <div class="col-md-4 col-10 border rounded p-5 bg-light ">
+    <h1 class="text-center mb-4">SignUp</h1>
+
+     <form action="{{url_for('signup')}}" method="POST" class="form-group ">
+      <div class="form-floating mb-3   ">
+         <input type="text" id="user" name="user" placeholder="" class="form-control  ">
+           <label for="user">Username</label>
+      </div>
+      <div class="form-floating mb-3  ">
+        <input type="password" id="password" name="password" placeholder="" class="form-control col-4">
+           <label for="password">Password</label>
+     
+     
+          </div >
+            <div class="form-floating">
+        <input type="password" id="comfirmpassword" name="comfirmpassword" placeholder="" class="form-control">
+           <label for="comfirmpassword">Comfirm Password</label>
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary"> Submit</button>
+
+      </div>
+    </form>
+
+
+   </div>
+   
+  
+
+</div>
+    {% endblock %}

@@ -1,0 +1,184 @@
+{% extends 'home.html' %} {% block main %}
+<div class="row">
+  <div class="d-flex justify-content-between mt-2 mx-2">
+    <div>Subject and Grade | Academic year</div>
+    <div class="d-inline">
+      Class category
+      <select name="" id="" class="form-select">
+        <option value="GK">GK</option>
+        <option value="Basic 1-3">Basic 1-3</option>
+        <option value="Basic 4-6">Basic 4-6</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-6" style="height: 60vh">
+    <div class="border overflow-auto m-3 mb-2 h-100">
+      <div class="d-flex justify-content-between mt-2 mx-2">
+        <h3>Core Subject</h3>
+        <button class="btn btn-primary addSub" type="button">
+          Add subject
+        </button>
+      </div>
+      <div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>Full Canonical Name</th>
+           
+
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for subject in allSubject %}
+
+            <tr>
+              <td>{{loop.index}}</td>
+              <td>{{subject.name}}</td>
+             
+              <td>
+                <button
+                  class="btn btn-danger delete-subject"
+                  id="{{subject.subject_id}}"
+                  type="button"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+
+            <tr class="Sub" id="subRow">
+              <td></td>
+              <td>
+                <input
+                  form="subForm"
+                  class="form-control"
+                  name="full_name"
+                  type="text"
+                />
+              </td>
+             
+              <td>
+                <button class="btn cancel btn-warning" type="button">
+                  Cancel
+                </button>
+                <button
+                  form="subForm"
+                  class="btn btn-success save1"
+                  type="submit"
+                >
+                  Save
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <form id="subForm" action="/subject&grade" method="POST">
+          <input type="hidden" name="form_type" value="subject" />
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6" style="height: 60vh">
+    <div class="border overflow-auto h-100 m-3">
+      <div class="d-flex justify-content-between mt-2 mx-2">
+        <h3>Grading Scale</h3>
+        <button class="btn btn-primary addgrade" type="button">
+          Add grade
+        </button>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Grade</th>
+            <th>Min Mark</th>
+            <th>Max Mark</th>
+
+            <th>Interpretation</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for grade in allgrade %}
+
+          <tr>
+            <td>{{grade.grade}}</td>
+            <td>{{grade.min_mark}}</td>
+            <td>{{grade.max_mark}}</td>
+            <td>{{grade.interpretation}}</td>
+            <td>
+              <button
+                class="btn btn-danger delete-grade"
+                id="{{grade.grade_id}}"
+                type="button"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+
+          <tr class="Sub1" id="subRow2">
+            <td>
+              <input
+                form="subForm2"
+                class="form-control"
+                name="grade"
+                type="text"
+              />
+            </td>
+            <td>
+              <input
+                form="subForm2"
+                class="form-control"
+                name="min_mark"
+                type="text"
+              />
+            </td>
+            <td>
+              <input
+                form="subForm2"
+                class="form-control"
+                name="max_mark"
+                type="text"
+              />
+            </td>
+            <td>
+              <input
+                form="subForm2"
+                class="form-control"
+                name="interpretation"
+                type="text"
+              />
+            </td>
+            <td>
+              <button class="btn cancel btn-warning" type="button">
+                Cancel
+              </button>
+              <button
+                form="subForm2"
+                class="btn btn-success save2"
+                type="submit"
+              >
+                Save
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <form id="subForm2" action="/subject&grade" method="POST">
+        <input type="hidden" name="form_type" value="grade" />
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="btn"><button>edit</button></div>
+  <div class="btn">cancel</div>
+  <div class="btn">delete</div> -->
+{% endblock %}

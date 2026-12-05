@@ -1,0 +1,102 @@
+{% extends 'studentmanagement.html' %}
+
+
+{% block title %}
+<title>Edit</title> 
+    {% endblock  %}
+
+    <!-- {% block active_form %} class="active" {% endblock %} -->
+
+
+{% block student %}
+
+{% for student in students %}
+
+<form action="{{url_for('editstudent',pid=student.student_id)}}" id="editStudent" method="POST" class="form-group" >
+  
+  <!-- <p class="intoError">Please fil in all required information</p> -->
+  <div class="intro">Personal information Edit</div>
+  <div class="row">
+    <div class="col-md-6 mb-3 mr-3 mt-3 form-floating ">
+    <input type="text" class="form-control " id="name"  name="name" placeholder="" value="{{student.full_name}}" required>
+    <label for="name" class="form-label">Name</label>
+    
+  </div>
+
+    <div class="col-md-6 mb-3 mt-3 form-floating">
+    <input type="text" class="form-control " id="admission" name="admission" placeholder="" value="{{student.admission_no}}" required>
+    <label for="admission" class="form-label">Admission Number</label>
+    
+    <div class="valid-feedback">
+      Looks good!
+    </div>
+</div>
+         
+
+  <div class="col-md-6 mb-3 "> 
+    <label for="dob" class="form-label">DOB</label>
+    <input type="date" class="form-control " id="dob" name="dob" value="{{student.dob}}" placeholder="" required>
+    
+    </div>
+
+  <div class="col-md-6 mb-3 form-floating"> 
+    <input type="text" class="form-control " name="parentName" id="ParentName"  value="{{student.parent_name}}" placeholder="" required>
+    <label for="ParentName" class="form-label">Parent Name</label>
+    
+    </div>
+
+  <div class="col-md-6 mb-3 form-floating"> 
+    <input type="number" class="form-control " name="pNumber" id="PNumber" value="{{student.parent_phone}}" placeholder="" required>
+    <label for="PNumber" class="form-label">Parent Number</label>
+    
+    </div>
+
+    
+
+
+ <div class="col-md-6 mb-3">
+      <label for="class_id" class="form-label">Class</label>
+      <select
+        class="form-select"
+        id="class_id"
+        name="class_id"
+        required
+      >
+        <option >Select class</option>
+        {% for Class in allClassRoom %}
+        <option value="{{Class.class_id}}">{{Class.class_name}}</option>
+        {% endfor %}
+      </select>
+    </div>
+ 
+
+  <div class="col-md-6 mb-3">
+    <label for="gender" class="form-label">Gender </label>
+    <select class="form-select " id="gender" name="gender" required>
+      <option selected >Male</option>
+      <option value="Female">Female</option>
+    </select>
+   
+  </div>
+ 
+  
+  <div>
+    <button class="btn btn-primary submit" type="submit">Submit</button>
+  </div> 
+
+  </div>
+   
+
+
+
+  
+
+</form>
+
+{% endfor %}
+    
+    {% endblock  %}
+    
+
+
+ 

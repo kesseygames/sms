@@ -1,0 +1,146 @@
+html {
+  position: relative;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* body {
+  min-height: 200%; /* Margin bottom by footer height */
+*/ .footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45px; /* Set the fixed height of the footer here */
+  background-color: #f5f5f5;
+}
+
+.sticky-top {
+  background-color: rgb(16, 2, 97);
+   
+}
+/* .navbar-nav.cont_nav {
+  
+  /* width: 100%;
+  justify-content: space-between;
+  gap: 1rem; 
+/* }  */
+
+.admin-row {
+  width: 30%;
+  height: 50%;
+}
+
+
+.student-table-scroll {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.student-table-scroll table {
+  min-width: 900px;
+  margin-bottom: 10%;
+}
+
+.student-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f8f9fa;
+}
+
+.my_nav > .nav-item {
+  margin: 0;
+  padding: 0.35rem;
+}
+.navbar-nav.student_nav {
+  /* display: flex;
+  flex-direction: row;
+  flex-wrap: wrap; */
+  background-color: #fff;
+  border-bottom: 2px solid darkgoldenrod;
+}
+.student_nav .nav-link {
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: rgb(16, 2, 97);
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  white-space: nowrap;
+}
+.student_nav .nav-link:hover {
+  background-color: rgb(16, 2, 97);
+  border-color: rgba(16, 2, 97, 0.28);
+  color: #fff;
+}
+.my_nav .nav-link:focus-visible {
+  background-color: rgb(16, 2, 97);
+  border-color: rgb(16, 2, 97);
+  color: #fff;
+}
+.my_nav .nav-link:focus-visible {
+  outline: 2px solid darkgoldenrod;
+  outline-offset: 2px;
+}
+@media (min-width: 1200px) {
+  #primaryNavbar .navbar-nav.cont_nav > li:nth-child(n + 3) {
+    display: none;
+  }
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+.footer {
+  background-color: rgb(16, 2, 97);
+}
+
+/* .main{
+  
+overflow-y: scroll; 
+
+} */
+
+.btn {
+  background-color: rgb(16, 2, 97);
+  border-color: rgb(16, 2, 97);
+  /* color:darkgoldenrod ; */
+}
+button > a {
+  color: darkgoldenrod;
+  text-decoration: none;
+}
+h5 {
+  color: darkgoldenrod;
+}
+h1 {
+  color: rgb(16, 2, 97);
+}
+
+.form_h1 {
+  text-align: center;
+  margin-top: 20px;
+}
+.intoError {
+  color: red;
+}
+
+.intro {
+  background-color: gray;
+  padding: 6px;
+}
+
+.submit {
+  margin-bottom: 40px;
+}
+
+/* best over */
+.side > li:hover {
+  box-shadow: 0 0.125rem 1rem rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  margin-bottom: 3rem;
+  background-color: #f8f9fa;
+  border-radius: 0.375rem;
+}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+<title> Landing page</title>
+  
+{% endblock  %}
+{% block active_landing %} class=" active text-none" {% endblock %}
+    
+
+    {% block content %}
+    <div class="row g-4 align-items-center px-2 px-sm-4 mt-2 main">
+   <div class="col-12 col-sm-6 mt-5 con">
+    <h1>Student Main Portal</h1>
+    <h5>NWENESO NO I Student Portal registration,<br>join us today for your ward admission</h3>
+    <button type="button" style="background-color: rgb(16,2,97); color: darkgoldenrod;" 
+       class="btn btn-sm  btn-block  btn-lg "><a href="{{url_for('login')}} " class="text-white text-decoration-none">Get Started</a></button>
+</div>
+<div class=" col-12 col-sm-6 col-xl-4 mt-5 mt-sm-5   ">
+<img src="{{url_for('static',filename='IMG_20260217_145003_292.jpg')}}" alt="" 
+srcset="" class="img-fluid w-100 w-sm-100    rounded"
+style="max-height: 350px; object-fit: cover;">
+</div>     
+    </div>
+
+    {% endblock  %}
+    

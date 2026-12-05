@@ -26,7 +26,8 @@ def create_app():
     db_password = _required_env("db_password")
     db_host = _required_env("db_host")
     db_name = _required_env("db_name")
-    app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://{db_user}:{quote_plus(db_password)}@{db_host}/{db_name}"
+    db_port = _required_env("db_port")
+    app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://{db_user}:{quote_plus(db_password)}@{db_host}:{db_port}/{db_name}"
     app.config['SQLALCHEMY_ENGINE_OPTIONS'] ={
         "connect_args": {
             "ssl": {

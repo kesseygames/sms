@@ -31,7 +31,7 @@ def register_route(app,db,bcrypt):
 
             if user and bcrypt.check_password_hash(user.password,password):
                 login_user(user)
-                return render_template('studentmanagement.html')
+                return render_template('administration.html')
             else:
                 flash('Invalid username or password')
                 return render_template('login.html') 

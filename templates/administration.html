@@ -9,6 +9,7 @@
             <i class="bi bi-clipboard" style="font-size: 40px"></i>
 
             <div class="card-body p-2">
+              <a href="#"></a>
               <h5 class="card-title">{{ total_exams }}</h5>
               <p class="card-text">Total Exams</p>
             </div>
@@ -19,8 +20,10 @@
             <i class="bi bi-people" style="font-size: 40px"></i>
 
             <div class="card-body p-2">
+              <a href="{{ url_for('tee') }}">
               <h5 class="card-title">{{ total_teachers }}</h5>
               <p class="card-text">Total teachers</p>
+              </a>
             </div>
           </div>
         </div>
@@ -29,8 +32,11 @@
             <i class="bi bi-people" style="font-size: 40px"></i>
 
             <div class="card-body p-2">
+              <a href="{{ url_for('allStudent') }}">
+
               <h5 class="card-title">{{ total_students }}</h5>
               <p class="card-text">Total students</p>
+              </a>
             </div>
           </div>
         </div>

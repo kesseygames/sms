@@ -170,6 +170,7 @@ def register_route(app,db,bcrypt):
            return render_template('allStudent.html', students=students, allClassRoom=allClassRoom)
                    
     @app.route('/allstudent',methods=['GET'])
+    @login_required
     def allStudent():
             students=Student.query.all()
             allClassRoom=ClassRoom.query.all()

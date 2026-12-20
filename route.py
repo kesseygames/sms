@@ -178,6 +178,7 @@ def register_route(app,db,bcrypt):
              
 
     @app.route('/addST',methods=['GET','POST'])
+    @login_required
     def addST():
             allClassRoom=ClassRoom.query.all()
 
@@ -222,6 +223,7 @@ def register_route(app,db,bcrypt):
                    
 
     @app.route('/allstudent/deleteStudent/<int:pid>',methods=['POST'])
+    @login_required
     def deletestudent(pid):
             
                     students=Student.query.filter_by(student_id=pid).first()
@@ -237,6 +239,7 @@ def register_route(app,db,bcrypt):
                     
                 
     @app.route('/editStudent/<int:pid>',methods=['GET','POST'])
+    @login_required
     def editstudent(pid):
 
                 students=Student.query.get_or_404(pid)
@@ -267,6 +270,7 @@ def register_route(app,db,bcrypt):
 
 # Teacher routes
     @app.route('/tee',methods=['GET'])
+    @login_required
     def tee():
             if request.method== "GET":
                   teachers=Teacher.query.all()
@@ -275,6 +279,7 @@ def register_route(app,db,bcrypt):
     
                        
     @app.route('/tee/deleteTeacher/<int:pid>',methods=['POST'])
+    @login_required
     def deleteTeacher(pid):
             
                     people=Teacher.query.filter_by(teacher_id=pid).first()
@@ -291,6 +296,7 @@ def register_route(app,db,bcrypt):
   
   
     @app.route('/editTeacher/<int:pid>',methods=['GET','POST'])
+    @login_required
     def editTeacher(pid):
 
         teacher=Teacher.query.get_or_404(pid)
@@ -321,6 +327,7 @@ def register_route(app,db,bcrypt):
    
    
     @app.route('/addTee',methods=['GET','POST'])
+    @login_required
     def addTee():
 
         if request.method=='GET':
@@ -359,6 +366,7 @@ def register_route(app,db,bcrypt):
 
 #    class & section
     @app.route('/classSection', methods=['GET', 'POST'])
+    @login_required
     def classSection():
 
         if request.method=="POST":
@@ -382,6 +390,7 @@ def register_route(app,db,bcrypt):
    
    
     @app.route('/getClass', methods=['GET', 'POST'])
+    @login_required
     def getClass():
         allClassRoom=ClassRoom.query.all()
         students=Student.query.all()
@@ -409,6 +418,7 @@ def register_route(app,db,bcrypt):
 
 
     @app.route('/classSection/deleteClass/<pid>', methods=['POST'])
+    @login_required
     def deleteClass(pid):
         ClassRoomdetele = ClassRoom.query.filter_by(class_id=pid).first()
         if ClassRoom:

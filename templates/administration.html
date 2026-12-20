@@ -67,7 +67,11 @@
     <div class="col-md-4 mb-3 mr-3 mt-3 form-floating admin-row bg-info">
       <div class="inside-row-2">
         <h1>Academics</h1>
-        <p>Manage the school academics</p>
+        <a href="">Messages</a>
+        <a href="">Unread messages</a>
+        {% block notification %}
+        
+        {% endblock %}
       </div>
     </div>
   </div>
@@ -100,10 +104,7 @@
             <td class="action">
               <button type="button" class="btn btn-primary md">Action</button>
             </td>
-            <td>
-              <button type="button" class="btn btn-warning edit md">
-                Edit
-              </button>
+            <td><a href="/editStudent/{{student.student_id}}"><button type="button" class="btn btn-warning edit md">Edit</button></a>
             </td>
             <td>
               <button type="button" class="btn btn-info cancel md">

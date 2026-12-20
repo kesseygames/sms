@@ -132,6 +132,7 @@ def register_route(app,db,bcrypt):
 
 
     @app.route('/administration',methods=['GET'])
+    @login_required
     def administration():
             students=Student.query.all()
             male_students=Student.query.filter(

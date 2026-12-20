@@ -164,6 +164,7 @@ def register_route(app,db,bcrypt):
 
 # studentmanagement
     @app.route('/studentmanagement',methods=['GET'])
+    @login_required
     def studentmanagement():
            students=Student.query.all()
            allClassRoom=ClassRoom.query.all()

@@ -4,7 +4,13 @@ from model import User, Student, Teacher, Subject, Result,User,Grade, Exam, Fee,
 from flask_login import login_user,logout_user,login_required
 
 def register_route(app,db,bcrypt):
-
+    @app.before_request
+    def before_request():
+        if request.endpoint in ['administration', 'studentmanagement', 'allStudent', 'addST', 'deletestudent', 'editstudent',
+                                'tee', 'deleteTeacher', 'editTeacher', 'addTee', 'classSection', 'getClass', 'deleteClass']:
+            if not hasattr(request, 'user') or not request.user.is_authenticated:
+                return redirect(url_for('login'))           
+    
     @app.route('/',methods=['GET','POST'])
     def home():
        

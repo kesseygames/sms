@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import quote_plus
 
 from dotenv import load_dotenv
-from flask import Flask 
+from flask import Flask, url_for ,redirect
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
@@ -51,7 +51,8 @@ def create_app():
    
     @login_manager.unauthorized_handler
     def sginUp():
-        return  "Unauthorized access. Please log in to continue.", 401
+        return  redirect(url_for('login'))
+    
     
     
     bcrypt=Bcrypt(app)

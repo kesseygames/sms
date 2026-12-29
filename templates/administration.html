@@ -65,13 +65,28 @@
       </div>
     </div>
     <div class="col-md-4 mb-3 mr-3 mt-3 form-floating admin-row bg-info">
-      <div class="inside-row-2">
-        <h1>Academics</h1>
-        <a href="">Messages</a>
-        <a href="">Unread messages</a>
-        {% block notification %}
-        
-        {% endblock %}
+      <div class="notification-center">
+       <div class="notification-header">
+        <div>
+          <p class="eyebrow">ACTIVITY</p>
+          <h1>Notifications</h1>
+        </div>
+        <button class="settings-button" type="button" aria-label="Notification settings">
+          <i class="bi bi-gear-fill"></i>
+        </button>
+       </div>
+       <div class="notification-tabs">
+        {% for notification in notifications %}
+        <div class="notification-item">
+          <div class="notification-icon">
+            <i class="bi bi-bell-fill"></i>
+          </div>
+          <div class="notification-content">
+            <p class="notification-message">{{ notification.message }}</p>
+            <p class="notification-timestamp">{{ notification.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+          </div>
+        </div>
+        {% endfor %}
       </div>
     </div>
   </div>

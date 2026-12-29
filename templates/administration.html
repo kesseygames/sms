@@ -76,14 +76,33 @@
         </button>
        </div>
        <div class="notification-tabs">
-        {% for notification in notifications %}
-        <div class="notification-item">
-          <div class="notification-icon">
-            <i class="bi bi-bell-fill"></i>
-          </div>
+      <input type="radio" name="notification-tab" id="all-tab" checked>
+       <label for="all-tab">All</label>
+      <input type="radio" name="notification-tab" id="unread-tab">
+       <label for="unread-tab">Unread <span>3</span></label> 
+      </div>
+      <div class="notification-list">
+        <article class="notification-item unread ">
+          <div class="notification-avatar purple">JD</div>
           <div class="notification-content">
-            <p class="notification-message">{{ notification.message }}</p>
-            <p class="notification-timestamp">{{ notification.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+            <p class="notification-message">New student registered: John Doe</p>
+            <p class="notification-timestamp">2023-06-15 10:30:00</p>
+          </div>
+        </article>
+        <article class="notification-item unread ">
+          <div class="notification-avatar blue">AS</div>
+          <div class="notification-content">
+            <p class="notification-message">New teacher assigned: Jane Smith</p>
+            <p class="notification-timestamp">2023-06-14 14:15:00</p>
+          </div>
+        </article>
+        <article class="notification-item unread ">
+          <div class="notification-avatar green">RP</div>
+          <div class="notification-content">
+            <p class="notification-message">Event scheduled: Parent-Teacher Meeting</p>
+            <p class="notification-timestamp">2023-06-13 09:00:00</p>
+          </div>
+        </article>
           </div>
         </div>
         {% endfor %}

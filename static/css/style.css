@@ -223,5 +223,175 @@ h1 {
 .notification-tabs input{
   position: absolute;
   opacity: 0;
-  
+  pointer-events: none;
+
+
 }
+
+.notification-tabs label{
+  position: relative;
+  padding:  0 0 13px  ;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+}
+
+.notification-tabs label span {
+ display: inline-grid;
+ min-width: 19px;
+place-items: center;
+margin-left: 4px;
+  width: 100%;
+  height: 19px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.notification-tabs input:checked + label{
+  color: #6366f1;
+}
+
+.notification-tabs input:checked + label::after{
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #6366f1;
+}
+
+.notification-tabs input:checked + label span{
+  background: #ede9fe;
+  color: #6366f1;
+}
+
+.notification-list{
+  display: flex;
+  flex-direction: column;
+}
+
+.notification-item{
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 4px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.25s ease;
+
+}
+
+.notification-item:hover{
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.notification-avatar {
+ width: 38px;
+ height: 38px;
+ border-radius: 50%;
+ cursor: pointer;
+ flex-shrink: 0;
+ display: grid;
+ place-items: center;
+ border-radius: 12px;
+ color: #fff;
+ font-size: 11px;
+ font-weight: 700;
+
+}
+
+.notification-avatar.purple{
+  background: #8b5cf6;
+ 
+}
+
+.notification-avatar.blue{
+  background: #0ea5e9;
+
+}
+
+.notification-avatar.orange{
+  background: #f97316;
+
+}
+
+.notification-avatar.pink{
+  background: #ec4899;
+
+}
+.notification-avatar.green{
+  background: #22c55e;
+
+}
+
+.notification-avatar.gray{
+  background: #64748b;
+
+}
+
+.notification-content{
+ flex: 1;
+ padding: 12px;
+
+}
+
+.notification-content p{
+  margin: 0 0 5px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+
+}
+
+.notification-content strong{
+  color: #172033;
+ 
+}
+
+
+.notification-content time{
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.unread-dot{
+  width: 7px;
+  margin-top: 5px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6366f1;
+
+}
+
+.mark-read-button{
+  
+  width: 100%;
+  padding: 10px ;
+  border: 0;
+  background: #ede9fe;
+  color: #6366f1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+
+}
+.mark-read-button:hover{
+  background: #ddd6fe;
+ 
+
+}
+
+.notification-center:has(#unread-tab:checked) .notification-item:not(.unread){
+  display: none;
+}
+

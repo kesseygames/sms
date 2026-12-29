@@ -10,7 +10,7 @@ class User(db.Model,UserMixin):
     password=db.Column(db.String(120), nullable=False)
     role=db.Column(db.String(20), default='student') #admin teacher, parent student
     is_active= db.Column(db.Boolean, default=True)
-    email=db.Column(db.String(120), unique=True, nullable=False)
+    email=db.Column(db.String(120), unique=True, nullable=True)
     
    
 

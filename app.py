@@ -49,7 +49,11 @@ def create_app():
     def load_user(pid):
         return User.query.get(pid)
    
-
+    @login_manager.unauthorized_handler
+    def sginUp():
+        return  "Unauthorized access. Please log in to continue.", 401
+    
+    
     bcrypt=Bcrypt(app)
 
     from route import register_route
